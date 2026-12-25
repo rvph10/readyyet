@@ -6,6 +6,7 @@ import { LEGAL_DOCS } from "@/lib/legal";
 import { noOrphan } from "@/lib/typography";
 import "@/temlis/atniily-923/styles.css";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { UpInTownCredit } from "./UpInTownCredit";
 import "./footer.css";
 
 const SUPPORT_EMAIL = "support@readyyet.app";
@@ -120,7 +121,10 @@ export async function Footer() {
           <div className="footer__bottom" data-anim="rise" data-anim-y="0" {...CID}>
             <span className="footer__divider" aria-hidden="true" {...CID}></span>
             <div className="footer__legal" {...CID}>
-              <p {...CID}>{t("rights", { year: new Date().getFullYear() })}</p>
+              <div className="footer__credits">
+                <p {...CID}>{t("rights", { year: new Date().getFullYear() })}</p>
+                <UpInTownCredit label={t("siteBy")} />
+              </div>
               <LanguageSwitch label={t("language")} />
             </div>
           </div>
