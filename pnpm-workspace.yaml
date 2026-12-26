@@ -10,14 +10,9 @@ onlyBuiltDependencies:
   - esbuild
   - prisma
 
-# Advisories that can't reach the running API, each until a Prisma
-# or html-to-text release fixes it.
+# Advisories that can't reach the running API, each until a release fixes it.
 auditConfig:
   ignoreGhsas:
-    # deepmerge-ts, pinned by @prisma/config@7.10.0 to merge our own
-    # prisma.config.ts, which the Prisma CLI reads, never untrusted input. The
-    # API never loads it, checked by tracing every file it opens.
-    - GHSA-ggr8-5vv4-36mx
     # domutils 3, under html-to-text, which writes the text version of our
     # emails. No 3.x fix, and htmlparser2 10 can't take 4. The flaws are in
     # getFeed() and removeSubsets(), which html-to-text never calls.
