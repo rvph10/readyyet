@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { isPhone } from "./phone";
 import { REVEAL, splitTitle } from "./reveal";
 
 const SHOWN = "is-revealed";
@@ -38,7 +39,7 @@ function stage(box: Target) {
   };
 
   if (coins) {
-    const origin = pivot(coins.firstElementChild as HTMLElement, coins);
+    const origin = pivot(coins.querySelector("img")!, coins);
     gsap.fromTo(
       coins,
       { x: width * 0.07, y: width * 0.09, rotation: 28, scale: 0.86, transformOrigin: origin },
@@ -77,6 +78,13 @@ function hero() {
   const assure = $(".hero__assure");
   const box = $(".hero__panelbox");
   if (!title) return;
+
+  // On phones the text is there from the first paint, see globals.css.
+  if (isPhone()) {
+    stage(box);
+    show(box);
+    return;
+  }
 
   const lines = splitTitle(title);
   const after = [lede, ...buttons, assure].filter(Boolean) as HTMLElement[];

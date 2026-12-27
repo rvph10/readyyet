@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Swiper from "swiper";
 import { A11y, Navigation } from "swiper/modules";
+import { idle, isPhone } from "./phone";
 
 function load(src: string) {
   return new Promise<void>((resolve, reject) => {
@@ -33,5 +34,24 @@ export async function startTemlisSections(scripts: string[]) {
     document.documentElement.setAttribute("data-motion", "");
     document.documentElement.classList.add("motion");
   }
-  for (const src of ["/temlis/temlis-scope.js", ...scripts]) await load(src);
+  const sources = ["/temlis/temlis-scope.js", ...scripts];
+  if (!isPhone()) {
+    for (const src of sources) await load(src);
+    return;
+  }
+
+  // Most sections end by measuring the whole page again, a long freeze each on
+  // a slow phone: they are measured together, once, after the last one.
+  const refresh = ScrollTrigger.refresh.bind(ScrollTrigger);
+  ScrollTrigger.refresh = () => {};
+  try {
+    for (const src of sources) {
+      await idle();
+      await load(src);
+    }
+    await idle();
+  } finally {
+    ScrollTrigger.refresh = refresh;
+    ScrollTrigger.refresh();
+  }
 }
