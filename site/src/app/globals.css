@@ -205,7 +205,8 @@ p {
    entrance is hidden from the first paint instead of flashing in place before
    it plays; entrances.ts reveals each one as its timeline starts. Should the
    scripts never run, the fallback shows everything after 4 s. Reduced motion
-   holds nothing back. */
+   holds nothing back. Phones hold back only the artwork: waiting for the
+   scripts kept the title off a slow phone's screen for seconds. */
 
 @keyframes enter-fallback {
   to {
@@ -214,8 +215,14 @@ p {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-enter]
-    :is(.hero .nav, .hero__title, .hero__lede, .hero .cta, .hero__assure, .hero__panelbox):not(.is-revealed) {
+  html[data-enter] .hero__panelbox:not(.is-revealed) {
+    visibility: hidden;
+    animation: enter-fallback 0s 4s forwards;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html[data-enter] :is(.hero .nav, .hero__title, .hero__lede, .hero .cta, .hero__assure):not(.is-revealed) {
     visibility: hidden;
     animation: enter-fallback 0s 4s forwards;
   }
