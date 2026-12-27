@@ -62,6 +62,19 @@
   --i: 3;
 }
 
+@media (min-width: 768px) {
+  [data-temlis="atniily-923"] .footer__legal[data-astro-cid-sz7xmlte] {
+    align-items: center;
+  }
+}
+
+[data-temlis="atniily-923"] .footer__credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+}
+
 /* The language switch: the three languages side by side in one pill, the
    current one filled lime. */
 [data-temlis="atniily-923"] .footer__lang {
